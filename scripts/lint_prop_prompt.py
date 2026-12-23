@@ -1,41 +1,47 @@
 #!/usr/bin/env python3
-"""检查道具提示词的长度、句式与否定字预算。"""
+"""检查 UTF-8 提示词。只执行用户指定的文字或长度约束。"""
 
 import argparse
-import re
+import sys
 from pathlib import Path
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("prompt", type=Path, help="UTF-8 提示词文件")
+    parser.add_argument("file", type=Path, help="提示词 TXT")
+    parser.add_argument("--require", action="append", default=[], help="必须出现的原文，可重复")
+    parser.add_argument("--exclude", action="append", default=[], help="须排除的原文，可重复")
+    parser.add_argument("--max-chars", type=int, help="正整数，含标点与段内空白")
     args = parser.parse_args()
+    if args.max_chars is not None and args.max_chars < 1:
+        parser.error("--max-chars 必须为正整数")
+    if "" in args.require or "" in args.exclude:
+        parser.error("逐字检查需要非空的文本")
     try:
-        text = args.prompt.read_text(encoding="utf-8-sig").strip()
+        content = args.file.read_text(encoding="utf-8-sig").removesuffix("\n")
     except (OSError, UnicodeError) as error:
-        parser.error(f"读取提示词失败：{error}")
+        print(f"读取失败：{error}", file=sys.stderr)
+        return 2
 
-    sentences = [
-        fragment.strip()
-        for fragment in re.split(r"[。！？；!?;\n]+", text)
-        if fragment.strip()
-    ]
-    longest = max((len(sentence) for sentence in sentences), default=0)
-    most_commas = max(
-        (sentence.count("，") + sentence.count(",") for sentence in sentences),
-        default=0,
-    )
-    negatives = len(re.findall(r"[不无没勿禁]", text))
-    checks = (
-        ("全文 100–3000 字符", 100 <= len(text) <= 3000, len(text)),
-        ("单句最多 80 字符", longest <= 80, longest),
-        ("单句最多 6 个逗号", most_commas <= 6, most_commas),
-        ("全文最多 3 个否定字", negatives <= 3, negatives),
-    )
-    for name, passed, count in checks:
-        print(f"{'PASS' if passed else 'FAIL'} {name}（{count}）")
-    return 0 if all(passed for _, passed, _ in checks) else 1
+    errors = []
+    if not content.strip():
+        errors.append("提示词为空")
+    if args.max_chars is not None and len(content) > args.max_chars:
+        errors.append(f"正文有 {len(content)} 个字符，超过指定上限 {args.max_chars}")
+    for phrase in args.require:
+        if phrase not in content:
+            errors.append(f"缺少指定文字 {phrase!r}")
+    for phrase in args.exclude:
+        if phrase in content:
+            errors.append(f"发现排除文字 {phrase!r}")
+    if errors:
+        for message in errors:
+            print(f"{args.file}: {message}", file=sys.stderr)
+        return 1
+
+    print(f"PASS  {len(content)} 字符，包含项 {len(args.require)}，排除项 {len(args.exclude)}")
+    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

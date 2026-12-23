@@ -3,70 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>示例 · 道具资产提示词</title>
+<title>骨瓷茶杯 · 道具资产示例</title>
 <style>
-  body { max-width: 56rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
-  article { border: 1px solid #777; border-radius: .5rem; padding: 1rem; }
-  pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #f2f2f2; color: #242424; }
+  body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.7 system-ui, sans-serif; color: #202b32; }
+  nav, .row { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+  .row { justify-content: space-between; }
+  article { margin-top: 1rem; border: 1px solid #ccd5d8; border-radius: .6rem; padding: 1.2rem; }
+  h2, h3 { margin: .65rem 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #f0f5f4; font: inherit; }
+  a, .prop-no { color: #125d59; }
   table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #aaa; }
-  button { font: inherit; cursor: pointer; }
+  th, td { text-align: left; padding: .55rem; border-bottom: 1px solid #ccd5d8; }
+  button { background: #125d59; color: white; border: 0; border-radius: .35rem; padding: .35rem .9rem; font: inherit; cursor: pointer; }
+  [role="status"] { color: #125d59; min-height: 1.7em; }
 </style>
 </head>
 <body>
 <main>
-<h1>道具资产提示词</h1>
-<p>本版 1 卡 · 3 个视图</p>
-<article>
-  <h2><span class="prop-no">P-01</span> <span id="n1">骨瓷茶杯</span></h2>
-  <button type="button" onclick="copyText('n1', this)">复制名称</button>
-  <p>第 1 集第 2 场 · 空杯 · 单品 v1.0</p>
-  <pre class="prompt" id="p1">横版三格拼图，三格左右等分，背景为均匀纯色中性灰，色值 #767676。
-左格呈现骨瓷茶杯正面。中格呈现同一茶杯的侧面。右格呈现同一茶杯的俯视。
-茶杯为暖白色骨瓷，敞口浅身，圆形圈足，一侧连接弧形杯耳。
-三格保持相同轮廓、比例和釉面，茶杯居中，柔和均匀布光。
-每格正下方用白色无衬线字体标注视图名称，依次为正视图、侧视图、俯视图。
-尺寸标在杯旁留白处，使用黑色细实线、尺寸界线、箭头和黑色无衬线小字。
-左格标注杯口外径 9cm 与杯高 6cm。
-中格标注杯耳内空宽 3cm 与内空高 2.5cm。
-右格标注杯耳外缘至杯壁的水平距离 2cm。
-画面文字仅包含尺寸数字和视图名称。</pre>
-  <button type="button" onclick="copyPre('p1', this)">一键复制</button>
-  <h3>尺寸依据</h3>
-  <table>
-    <thead><tr><th>视图</th><th>标注项</th><th>取值</th><th>依据</th></tr></thead>
-    <tbody>
-      <tr><td>正视</td><td>口径、杯高</td><td>9cm、6cm</td><td>骨瓷茶杯口径 8.5–9.5cm、高 5.5–6.5cm，取中值。</td></tr>
-      <tr><td>侧视</td><td>杯耳内空宽、高</td><td>3cm、2.5cm</td><td>内空宽 28–32mm、高 22–28mm，各取中值。</td></tr>
-      <tr><td>俯视</td><td>杯耳伸出</td><td>2cm</td><td>杯耳伸出 15–25mm，取中值。</td></tr>
-    </tbody>
-  </table>
-</article>
-<h2>道具资产表</h2>
-<table>
-  <thead><tr><th>编号</th><th>道具</th><th>集场</th><th>状态</th></tr></thead>
-  <tbody>
-    <tr><td>P-01</td><td>骨瓷茶杯</td><td>第 1 集第 2 场</td><td>空杯</td></tr>
-  </tbody>
-</table>
-<h2>未落卡与修正记录</h2>
-<p>本示例覆盖 1 件道具。</p>
-<p id="copy-status" role="status"></p>
+  <h1>道具资产提示词全案</h1>
+  <p>教学示例 · 全案 v1.0 · 本版 1 卡 · 3 个视图</p>
+  <nav aria-label="全案目录">
+    <a href="#card-1">P-01 骨瓷茶杯</a>
+    <a href="#notes">未落卡与修正记录</a>
+  </nav>
+  <section id="assets">
+    <h2>道具资产表</h2>
+    <table>
+      <thead><tr><th>编号</th><th>名称</th><th>集场</th><th>状态</th></tr></thead>
+      <tbody><tr><td>P-01</td><td><a href="#card-1">骨瓷茶杯</a></td><td>第 1 集第 2 场</td><td>空杯</td></tr></tbody>
+    </table>
+  </section>
+  <article id="card-1" data-views="3">
+    <div class="row">
+      <h2><span class="prop-no">P-01</span> <span id="n1">骨瓷茶杯</span></h2>
+      <button type="button" onclick="copyText('n1', this)">复制名称</button>
+    </div>
+    <p>第 1 集第 2 场 · 空杯 · 三视图 · 单品 v1.0</p>
+    <div class="row">
+      <h3>出图提示词</h3>
+      <button type="button" onclick="copyPre('p1', this)">一键复制</button>
+    </div>
+    <pre class="prompt" id="p1">一只暖白色骨瓷茶杯，空杯，敞口浅身，圈足，弧形杯耳。柔和散射光照出薄胎和细润釉面，纯色中性灰 #767676 背景。
+横排三等格，按同一比例展示同一只杯。左格平视，杯耳朝右。中格从杯耳一侧看，杯耳居中。右格从正上方俯视，杯耳朝右，能看清杯口内外缘。
+各格下方用白色无衬线字依次标“正视图”“侧视图”“俯视图”。黑色细尺寸线、界线、箭头和黑色小字放在杯外留白处。
+左格标杯口外径 9 cm、圈足底面至杯沿高 6 cm。右格标杯耳外缘至杯壁的水平距离 2 cm。</pre>
+    <p role="status" aria-live="polite"></p>
+    <h3>尺寸依据</h3>
+    <p>本例为虚构的制作委托，三项尺寸均由示例委托方指定。</p>
+    <table>
+      <thead><tr><th>视图</th><th>测量项</th><th>取值</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td>正视</td><td>杯口外径、杯高</td><td>9 cm、6 cm</td><td>指定值。杯高自圈足底面量至杯沿。</td></tr>
+        <tr><td>俯视</td><td>杯耳伸出</td><td>2 cm</td><td>指定值。从杯壁量至杯耳最外缘。</td></tr>
+      </tbody>
+    </table>
+  </article>
+  <section id="notes">
+    <h2>未落卡与修正记录</h2>
+    <p>已收录委托中的一只空杯。</p>
+  </section>
 </main>
 <script>
   async function copyText(id, button) {
     const source = document.getElementById(id);
-    const status = document.getElementById('copy-status');
+    const status = button.closest('article').querySelector('[role="status"]');
     try {
       await navigator.clipboard.writeText(source.textContent);
-      status.textContent = button.textContent === '复制名称' ? '已复制道具名称。' : '已复制提示词。';
+      status.textContent = source.tagName === 'PRE' ? '已复制提示词。' : '已复制道具名称。';
     } catch {
       const range = document.createRange();
       range.selectNodeContents(source);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent = '已选中文本，请使用浏览器的复制快捷键。';
+      status.textContent = '已选中文本，请使用复制快捷键。';
     }
   }
 
